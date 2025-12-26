@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap 4 -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <style>
+        .about-header img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        .about-content {
+            padding: 40px;
+        }
+    </style>
+</head>
+<body>
+{% csrf_token %}
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <a class="navbar-brand" href="{% url 'home' %}">Home</a>
+
+    <ul class="navbar-nav ml-auto">
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'about' %}">About</a>
+        </li>
+
+        
+        
+        
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'loginpage' %}">Login</a>
+        </li>
+        
+    </ul>
+</nav>
+
+<!-- Image Section -->
+<div class="about-header">
+    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f" alt="About Image">
+</div>
+
+<!-- Content -->
+<div class="container about-content">
+    <h2>About Us</h2>
+    <p>
+        This is a My simple Django project with Login, Signup, and Logout functionality.
+        
+    </p>
+    <p>
+        You can customize this page with your company details, project description,
+        or personal portfolio information.
+    </p>
+
+     {% for message in messages  %}
+                <h3>
+                    {{ message }}
+                </h3>
+            {% endfor %}
+    <a href="{% url 'logout' %}" role="button" class="btn btn-info w-100">LOG OUT</a>
+</div>
+
+
+
+</body>
+</html>
